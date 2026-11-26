@@ -81,11 +81,40 @@ export const en: SiteContent = {
         title: "Sigesa",
         slug: "sigesa",
         description:
-          "Full branding: graphic collateral, website, brand guidelines, logo and applications, Word and PowerPoint templates.",
-        treatment: "An applications gallery, a short horizontal scroll, zero process copy.",
+          "Full branding for Sigesa: logotype, visual identity and brand guidelines, applied to graphic collateral, Word and PowerPoint templates and its own website. Over the years that website lost its coherence — so we came back to bring it up to date with a full redesign.",
+        treatment: "From a website that had lost its identity to one that sounds like Sigesa again.",
         image: "/images/work-sigesa.png",
         imageAlt: "Sigesa logotype",
-        tags: ["Branding", "Graphic Design"],
+        tags: ["Branding", "Graphic Design", "Web"],
+        body: [
+          {
+            type: "text",
+            text: "Sigesa arrived as a full branding project: logotype, visual identity and brand guidelines, applied to graphic collateral, Word and PowerPoint templates and its own website.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-before.jpg",
+            alt: "Sigesa's website before the redesign",
+          },
+          {
+            type: "text",
+            text: "Over the years, that website lost its identity: functional errors, slow load times and navigation that wasn't intuitive. We came back to bring order to it — restoring coherence and reinforcing the brand with a clearer, more visual and efficient experience. It wasn't just about updating the website, but evolving the brand while keeping its essence, with a renewed image: professional, solid, technological and forward-looking.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-elementos.jpg",
+            alt: "Sigesa's new visual elements: gradient, mesh and organic shapes",
+          },
+          {
+            type: "text",
+            text: "The new design brings back white as a neutral background to give the corporate blue more prominence, with a hero that highlights the main message without needing to scroll. We organised Sigesa's solutions — Enara, Visual Cost and Micromedex — into three clear blocks, explained simply who trusts the brand (hospitals, regional governments, insurers), and closed the page with a call to action, always keeping in mind that this is an informational website whose purpose is to spark interest and build connections, not sell directly.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-nueva-web.jpg",
+            alt: "Sigesa's new website, with the main message and experience stats",
+          },
+        ],
       },
       {
         idx: "03",

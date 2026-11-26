@@ -77,11 +77,40 @@ export const es: SiteContent = {
         title: "Sigesa",
         slug: "sigesa",
         description:
-          "Branding completo: piezas gráficas, web, brand guidelines, logo y aplicaciones, plantillas de Word y PowerPoint.",
-        treatment: "Galería de aplicaciones, scroll horizontal corto, cero texto de proceso.",
+          "Branding completo para Sigesa: logotipo, identidad visual y guidelines de marca, aplicados a piezas gráficas, plantillas de Word y PowerPoint y a su propia web. Con los años, esa web fue perdiendo coherencia — y volvimos para ponerla al día con un rediseño completo.",
+        treatment: "De una web que había perdido su identidad a una que vuelve a sonar a Sigesa.",
         image: "/images/work-sigesa.png",
         imageAlt: "Logotipo de Sigesa",
-        tags: ["Branding", "Graphic Design"],
+        tags: ["Branding", "Graphic Design", "Web"],
+        body: [
+          {
+            type: "text",
+            text: "Sigesa llegó como un proyecto de branding completo: logotipo, identidad visual y guidelines de marca, aplicados a piezas gráficas, plantillas de Word y PowerPoint y a su propia web.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-before.jpg",
+            alt: "La web de Sigesa antes del rediseño",
+          },
+          {
+            type: "text",
+            text: "Con los años, esa web fue perdiendo identidad: errores funcionales, tiempos de carga elevados y una navegación poco intuitiva. Volvimos para ponerle orden — recuperar la coherencia y reforzar la marca con una experiencia más clara, visual y eficiente. No se trataba solo de actualizar la web, sino de hacer evolucionar la marca manteniendo su esencia, con una imagen renovada: profesional, sólida, tecnológica y con visión de futuro.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-elementos.jpg",
+            alt: "Nuevos elementos visuales de Sigesa: degradado, malla y formas orgánicas",
+          },
+          {
+            type: "text",
+            text: "El nuevo diseño recupera el blanco como fondo neutro para dar protagonismo al azul corporativo, con un hero que destaca el mensaje principal sin necesidad de hacer scroll. Organizamos las soluciones de Sigesa — Enara, Visual Cost y Micromedex — en tres bloques claros, explicamos con sencillez quién confía en la marca (hospitales, gobiernos regionales, aseguradoras) y cerramos la página con una llamada a la acción, siempre recordando que se trata de una web informativa cuyo propósito es generar interés y establecer conexiones, no vender directamente.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sigesa-nueva-web.jpg",
+            alt: "Nueva web de Sigesa, con el mensaje principal y los indicadores de experiencia",
+          },
+        ],
       },
       {
         idx: "03",
