@@ -136,6 +136,40 @@ export const es: SiteContent = {
         image: "/images/work-sploro.gif",
         imageAlt: "Logotipo animado de Sploro",
         tags: ["Branding", "Graphic Design"],
+        body: [
+          {
+            type: "text",
+            text: "Sploro es una consultora de innovación especializada en proyectos financiados por la UE y en cascade funding, que ayuda a organizaciones a moverse por Horizon Europe y otros mecanismos de financiación. Diseñamos una arquitectura de marca híbrida: Sploro como marca madre — la que lleva la visión estratégica y la identidad general — y dos submarcas, Kronis y Cascade Funding, cada una con su propia personalidad y función, pero siempre conectadas a la marca madre. Un equilibrio entre unidad y diferenciación que deja espacio para seguir creciendo.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-brand-architecture.jpg",
+            alt: "Diagrama de la arquitectura de marca híbrida: Sploro, Kronis y Cascade Funding",
+          },
+          {
+            type: "text",
+            text: "Documentamos todo el sistema en un brand guidelines completo para 2026 — uno para Sploro y uno para cada submarca, más tipografía y elementos gráficos compartidos — y lo llevamos a cada aplicación real que el equipo necesitaba, desde plantillas hasta el propio business deck de la compañía.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-guidelines-cover.jpg",
+            alt: "Portada del Brand Guidelines 2026 de Sploro, Kronis y Cascade Funding",
+          },
+          {
+            type: "text",
+            text: "Para que el sistema no se quedara solo en un PDF, lo aplicamos también al business deck real de Sploro — stats, servicios, propuesta de valor — y montamos un Branding Hub online donde el equipo y sus partners pueden consultar siempre la versión actualizada de la marca, su arquitectura y todas sus aplicaciones.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-business-deck.jpg",
+            alt: "Business deck de Sploro aplicando el nuevo sistema de marca",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-branding-hub.jpg",
+            alt: "Branding Hub online de Sploro, con la marca, su arquitectura y sus aplicaciones",
+          },
+        ],
       },
       {
         idx: "05",
@@ -330,7 +364,7 @@ export const es: SiteContent = {
         title: "Menta",
         slug: "menta",
         description:
-          "María empezó Gobe y un doctorado en Humanidades y Comunicación en la Universidad de Burgos casi al mismo tiempo, sin planearlo así. Las dos cosas acabaron cruzándose: necesitaba una forma de evaluar de verdad si alguien estaba aprendiendo en un entorno online, y esa pregunta de investigación se convirtió en Menta.\n\nDespués de años trabajando con empresas y centros educativos, vimos el mismo problema una y otra vez: itinerarios de prácticas gestionados a golpe de hoja de cálculo, correos perdidos, seguimiento que nadie hacía bien. Menta centraliza todo eso — itinerarios, seguimiento, evaluación — y usa IA para adaptarse a cada persona en vez de tratar a todos igual.\n\nNo es solo una herramienta de gestión. Las prácticas y la formación son, para muchos estudiantes, la primera puerta real al mercado laboral — y cuando ese proceso está mal gestionado, quien pierde es la persona, no la empresa. Menta busca que esa puerta se abra mejor: menos carga administrativa para tutores y responsables de formación, más tiempo real de acompañamiento para quien está aprendiendo.\n\nYa está en producción y disponible. By Gobe, por nadie más.",
+          "María empezó Gobe y un doctorado en Humanidades y Comunicación en la Universidad de Burgos casi al mismo tiempo, sin planearlo así. Las dos cosas acabaron cruzándose: necesitaba una forma de evaluar de verdad si alguien estaba aprendiendo en un entorno online, y esa pregunta de investigación se convirtió en Menta.\n\nDespués de años trabajando con empresas y centros educativos, vimos el mismo problema una y otra vez: itinerarios de prácticas gestionados a golpe de hoja de cálculo, correos perdidos, seguimiento que nadie hacía bien. Menta centraliza todo eso — itinerarios, seguimiento, evaluación — y usa IA para adaptarse a cada persona en vez de tratar a todos igual.\n\nNo es solo una herramienta de gestión. Las prácticas y la formación son, para muchos estudiantes, la primera puerta real al mercado laboral — y cuando ese proceso está mal gestionado, quien pierde es la persona, no la empresa. Menta busca que esa puerta se abra mejor: menos carga administrativa para tutores y responsables de formación, más tiempo real de acompañamiento para quien está aprendiendo.\n\nYa está en producción y disponible.",
         treatment: "Las prácticas no tenían por qué ser un lío de Excel y correos sueltos.",
         image: "/images/work-menta.png",
         imageAlt: "Pantalla de acceso de Menta",

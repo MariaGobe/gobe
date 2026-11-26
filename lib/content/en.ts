@@ -140,6 +140,40 @@ export const en: SiteContent = {
         image: "/images/work-sploro.gif",
         imageAlt: "Animated Sploro logotype",
         tags: ["Branding", "Graphic Design"],
+        body: [
+          {
+            type: "text",
+            text: "Sploro is an innovation consultancy specialising in EU-funded projects and cascade funding, helping organisations navigate Horizon Europe and other funding mechanisms. We designed a hybrid brand architecture: Sploro as the parent brand — carrying the strategic vision and overall identity — and two sub-brands, Kronis and Cascade Funding, each with its own personality and function, but always connected to the parent. A balance between unity and differentiation that leaves room to keep growing.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-brand-architecture.jpg",
+            alt: "Diagram of the hybrid brand architecture: Sploro, Kronis and Cascade Funding",
+          },
+          {
+            type: "text",
+            text: "We documented the whole system in a full set of 2026 brand guidelines — one for Sploro and one for each sub-brand, plus shared typography and graphic elements — and carried it through to every real application the team needed, from templates to the company's own business deck.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-guidelines-cover.jpg",
+            alt: "Cover of the 2026 Brand Guidelines for Sploro, Kronis and Cascade Funding",
+          },
+          {
+            type: "text",
+            text: "So the system wouldn't stay confined to a PDF, we also applied it to Sploro's real business deck — stats, services, value proposition — and built an online Branding Hub where the team and its partners can always find the current version of the brand, its architecture and all of its applications.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-business-deck.jpg",
+            alt: "Sploro's business deck applying the new brand system",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-branding-hub.jpg",
+            alt: "Sploro's online Branding Hub, with the brand, its architecture and its applications",
+          },
+        ],
       },
       {
         idx: "05",
@@ -334,7 +368,7 @@ export const en: SiteContent = {
         title: "Menta",
         slug: "menta",
         description:
-          "María started Gobe and a PhD in Humanities and Communication at the University of Burgos almost at the same time, without planning it that way. The two ended up crossing paths: she needed a real way to assess whether someone was actually learning in an online environment, and that research question became Menta.\n\nAfter years working with companies and schools, we kept seeing the same problem: internship tracks run on spreadsheets, lost emails, follow-up nobody did well. Menta centralises all of that — tracks, follow-up, evaluation — and uses AI to adapt to each person instead of treating everyone the same.\n\nIt's not just a management tool. Internships and training are, for many students, the first real door into the job market — and when that process is badly managed, the person loses out, not the company. Menta wants that door to open better: less admin load for tutors and training leads, more real time for supporting the person who's learning.\n\nIt's now live and available. By Gobe, by no one else.",
+          "María started Gobe and a PhD in Humanities and Communication at the University of Burgos almost at the same time, without planning it that way. The two ended up crossing paths: she needed a real way to assess whether someone was actually learning in an online environment, and that research question became Menta.\n\nAfter years working with companies and schools, we kept seeing the same problem: internship tracks run on spreadsheets, lost emails, follow-up nobody did well. Menta centralises all of that — tracks, follow-up, evaluation — and uses AI to adapt to each person instead of treating everyone the same.\n\nIt's not just a management tool. Internships and training are, for many students, the first real door into the job market — and when that process is badly managed, the person loses out, not the company. Menta wants that door to open better: less admin load for tutors and training leads, more real time for supporting the person who's learning.\n\nIt's now live and available.",
         treatment: "Internships didn't have to be a mess of spreadsheets and stray emails.",
         image: "/images/work-menta.png",
         imageAlt: "Menta login screen",
