@@ -42,6 +42,47 @@ export const es: SiteContent = {
     items: [
       {
         idx: "01",
+        stamp: "Dirección Creativa + Producción",
+        title: "WITeam 2026",
+        slug: "witeam26",
+        description:
+          "Dirección creativa y de arte para la convención insignia de TEAM México (distribuidor tecnológico). Autoría de la narrativa, concepto ganador del concurso frente a otras agencias, desarrollo del key visual «Rizoma», sistema de diseño completo y coordinación de producción para más de 40 piezas físicas y digitales.",
+        treatment: "De un concurso ganado a un sistema que se lee — y se repite — en más de 40 piezas.",
+        image: "/images/work-witeam26.jpg",
+        imageAlt: "WITeam26, Lisboa 2026: save the date con el key visual «Rizoma»",
+        tags: ["Branding", "Graphic Design", "Digital"],
+        body: [
+          {
+            type: "text",
+            text: "WITeam26 es la convención insignia de TEAM México, distribuidor tecnológico, para su edición de 2026 en Lisboa. Ganamos el concurso de concepto frente a otras agencias con una idea central: tratar el propio evento como un sistema que se lee, no que se explica. Autoría de la narrativa y dirección creativa y de arte de todo el proyecto.",
+          },
+          {
+            type: "image",
+            src: "/images/work-witeam26-keyvisual.jpg",
+            alt: "Key visual «Rizoma»: una forma orgánica y ramificada sobre una retícula, bajo el claim «Read the System»",
+          },
+          {
+            type: "text",
+            text: "De ahí nace «Rizoma», el key visual del evento: una forma blanca y traslúcida que crece sin un centro único, ramificándose como el propio sistema que representa — comportamiento, lógica no lineal, criterios de decisión. A partir de ahí desarrollamos un sistema de diseño completo que se repite, y se adapta, en cada aplicación.",
+          },
+          {
+            type: "image",
+            src: "/images/work-witeam26-acreditacion.jpg",
+            alt: "El key visual «Rizoma» aplicado al espacio físico de la convención, en la zona de acreditación",
+          },
+          {
+            type: "text",
+            text: "Coordinamos la producción de más de 40 piezas físicas y digitales bajo este mismo sistema: desde la señalética y el muro de acreditación en el propio espacio del evento hasta el save the date, aplicado a la web y a los formatos de escritorio y móvil.",
+          },
+          {
+            type: "image",
+            src: "/images/work-witeam26-web.jpg",
+            alt: "Save the date de WITeam26 aplicado a web, escritorio y móvil",
+          },
+        ],
+      },
+      {
+        idx: "02",
         stamp: "Branding",
         title: "ARV",
         slug: "arv",
@@ -72,7 +113,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "02",
+        idx: "03",
         stamp: "Branding",
         title: "Sigesa",
         slug: "sigesa",
@@ -113,7 +154,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "03",
+        idx: "04",
         stamp: "Digital",
         title: "Sigesa Formación",
         slug: "sigesa-formacion",
@@ -126,7 +167,7 @@ export const es: SiteContent = {
         links: [{ label: "formacion2.sigesa.com", href: "https://formacion2.sigesa.com/" }],
       },
       {
-        idx: "04",
+        idx: "05",
         stamp: "Branding",
         title: "Sploro",
         slug: "sploro",
@@ -172,7 +213,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "05",
+        idx: "06",
         stamp: "Graphic Design",
         title: "Sploro Book",
         slug: "sploro-book",
@@ -232,7 +273,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "06",
+        idx: "07",
         stamp: "Brand + Comms",
         title: "Horus ML",
         slug: "horus-ml",
@@ -244,7 +285,7 @@ export const es: SiteContent = {
         tags: ["Branding", "Web", "Graphic Design"],
       },
       {
-        idx: "07",
+        idx: "08",
         stamp: "Apps",
         title: "Horus Hydro",
         slug: "horus-hydro",
@@ -256,7 +297,7 @@ export const es: SiteContent = {
         tags: ["Apps", "Digital"],
       },
       {
-        idx: "08",
+        idx: "09",
         stamp: "Branding + AI",
         title: "AI4Teen",
         slug: "ai4teen",
@@ -268,7 +309,7 @@ export const es: SiteContent = {
         tags: ["Branding", "AI"],
       },
       {
-        idx: "09",
+        idx: "10",
         stamp: "Branding + AI",
         title: "Aitheroscope",
         slug: "aitheroscope",
@@ -280,7 +321,7 @@ export const es: SiteContent = {
         tags: ["Branding", "AI"],
       },
       {
-        idx: "10",
+        idx: "11",
         stamp: "Brand + Product",
         title: "Zazú Asesor Virtual",
         slug: "zazu",
@@ -327,7 +368,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "11",
+        idx: "12",
         stamp: "Branding",
         title: "Movilex",
         slug: "movilex",
@@ -390,7 +431,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "12",
+        idx: "13",
         stamp: "Impacto social",
         title: "Inspira STEAM",
         slug: "inspira-steam",
@@ -407,7 +448,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "13",
+        idx: "14",
         stamp: "Branding + Mentoring",
         title: "Peticlín",
         slug: "peticlin",
@@ -426,7 +467,7 @@ export const es: SiteContent = {
         ],
       },
       {
-        idx: "14",
+        idx: "15",
         stamp: "Branding + Mentoring",
         title: "La Ludoteca Móvil",
         slug: "la-ludoteca-movil",
@@ -438,7 +479,7 @@ export const es: SiteContent = {
         tags: ["Branding", "Mentoring", "Web"],
       },
       {
-        idx: "15",
+        idx: "16",
         stamp: "Mentoring + Web",
         title: "Alumbra",
         slug: "alumbra",
