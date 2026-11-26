@@ -235,17 +235,12 @@ export const es: SiteContent = {
           },
           {
             type: "text",
-            text: "Creamos un personaje ilustrado recurrente — un explorador cuyos prismáticos son, en realidad, botones de play — para guiar al lector por todo el libro, desde la portada hasta cada apertura de capítulo. Lo desarrollamos primero a mano, a través de bocetos, antes de convertirlo en ilustración final.",
+            text: "Creamos un personaje ilustrado recurrente — un explorador cuyos prismáticos llevan, en los cristales, el propio logo de Sploro — para guiar al lector por todo el libro, desde la portada hasta cada apertura de capítulo. Lo desarrollamos primero a mano, a través de bocetos, antes de convertirlo en ilustración final.",
           },
           {
             type: "image",
-            src: "/images/work-sploro-book-sketch-layouts.jpg",
-            alt: "Bocetos de las primeras composiciones e ilustraciones del libro",
-          },
-          {
-            type: "image",
-            src: "/images/work-sploro-book-sketch-character.jpg",
-            alt: "Boceto a mano del personaje explorador del libro",
+            src: "/images/work-sploro-book-sketches.jpg",
+            alt: "Bocetos a mano del personaje explorador y de las primeras composiciones del libro, uno junto al otro",
           },
           {
             type: "text",

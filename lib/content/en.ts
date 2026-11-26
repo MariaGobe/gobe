@@ -239,17 +239,12 @@ export const en: SiteContent = {
           },
           {
             type: "text",
-            text: "We created a recurring illustrated character — an explorer whose binoculars double as play buttons — to guide the reader through the book, from the cover to every chapter opener. We developed it first by hand, through sketches, before turning it into finished illustration.",
+            text: "We created a recurring illustrated character — an explorer whose binoculars carry Sploro's own logo in their lenses — to guide the reader through the book, from the cover to every chapter opener. We developed it first by hand, through sketches, before turning it into finished illustration.",
           },
           {
             type: "image",
-            src: "/images/work-sploro-book-sketch-layouts.jpg",
-            alt: "Sketches of the book's early compositions and illustrations",
-          },
-          {
-            type: "image",
-            src: "/images/work-sploro-book-sketch-character.jpg",
-            alt: "Hand-drawn sketch of the book's explorer character",
+            src: "/images/work-sploro-book-sketches.jpg",
+            alt: "Hand-drawn sketches of the book's explorer character and its early compositions, side by side",
           },
           {
             type: "text",
