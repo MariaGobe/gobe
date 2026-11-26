@@ -178,11 +178,33 @@ export const en: SiteContent = {
         title: "Zazú Virtual Advisor",
         slug: "zazu",
         description:
-          "The perfect example of full-scope Gobe: brand + UX + digital product + technology. Full branding, web development, 3D mascot design, a private client platform, automations, internal process optimisation and joint strategy with the marketing team.",
-        treatment: 'A two-act case study: "the brand" → "the platform," with real product screenshots.',
+          "Zazú arrived with the brand already in mind: our client knew his colours, and he knew he wanted a mascot — a \"cute\" robot that could make the idea of a tax advisor feel approachable. Our job was to give that idea shape: designing and modelling Zeta in 3D, building the visual identity, and launching a virtual assistant that could answer quick tax questions.\n\nWhat began as an assistant grew alongside the project itself. Today Zeta powers ZAZÚ+, a full platform that streamlines the firm's internal work and adds an extra layer of service for its clients: an advanced advisor that answers every question in full detail, and a community of more than 100 professionals who carry the seal of being Zazú clients — the best clients in the world. The project hasn't stopped growing since.",
+        treatment: "From an assistant that answered quick questions to a platform with a community of its own.",
         image: "/images/work-zazu.gif",
         imageAlt: "Zazú, Virtual Advisor — animated robot mascot",
         tags: ["Branding", "Digital", "Apps", "Better processes"],
+        gallery: [
+          {
+            src: "/images/work-zazu-sketch.jpg",
+            alt: "Hand-drawn early concept sketches of Zeta, Zazú's mascot",
+          },
+          {
+            src: "/images/work-zazu-3d-model.jpg",
+            alt: "Interactive 3D model of Zeta in the animation editor",
+          },
+          {
+            src: "/images/work-zazu-homepage.jpg",
+            alt: "Zazú's homepage featuring Zeta, the virtual tax advisor",
+          },
+          {
+            src: "/images/work-zazu-platform.jpg",
+            alt: "The ZAZÚ+ platform dashboard, with upcoming tax deadlines and the Virtual Advisor",
+          },
+          {
+            src: "/images/work-zazu-community.jpg",
+            alt: "ZAZÚ+ Community, a directory of partner professionals",
+          },
+        ],
       },
       {
         idx: "11",

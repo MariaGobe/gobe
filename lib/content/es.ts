@@ -174,11 +174,33 @@ export const es: SiteContent = {
         title: "Zazú Asesor Virtual",
         slug: "zazu",
         description:
-          "El ejemplo perfecto de Gobe completo: marca + UX + producto digital + tecnología. Branding completo, desarrollo web, diseño de mascota en 3D, desarrollo de una plataforma privada para clientes, automatizaciones, optimización de procesos internos y estrategias conjuntas con el equipo de marketing.",
-        treatment: 'Estudio de caso en dos actos: "la marca" → "la plataforma", con capturas de producto reales.',
+          "Zazú llegó con la marca ya pensada: nuestro cliente tenía claros los colores y tenía claro que quería una mascota, un robot con aire \"cute\" que hiciera cercana la idea de un asesor fiscal. Nuestro trabajo fue darle forma a esa idea — diseñar y modelar a Zeta en 3D, construir su identidad visual y lanzar un asistente virtual capaz de resolver dudas fiscales rápidas.\n\nLo que empezó como un asistente fue creciendo con el propio proyecto. Hoy Zeta sostiene ZAZÚ+, una plataforma completa que optimiza el trabajo interno del despacho y añade un servicio extra para sus clientes: un asesor avanzado que resuelve cualquier duda con todo detalle, y una comunidad de más de 100 profesionales que llevan el sello de ser clientes de Zazú — los mejores clientes del mundo. El proyecto no ha dejado de crecer desde entonces.",
+        treatment: "De un asistente que resolvía dudas rápidas a una plataforma con comunidad propia.",
         image: "/images/work-zazu.gif",
         imageAlt: "Zazú, Asesor Virtual — mascota robot animada",
         tags: ["Branding", "Digital", "Apps", "Better processes"],
+        gallery: [
+          {
+            src: "/images/work-zazu-sketch.jpg",
+            alt: "Boceto a mano del primer concepto de Zeta, la mascota de Zazú",
+          },
+          {
+            src: "/images/work-zazu-3d-model.jpg",
+            alt: "Modelado 3D interactivo de Zeta en el editor de animación",
+          },
+          {
+            src: "/images/work-zazu-homepage.jpg",
+            alt: "Página de inicio de Zazú con Zeta, el asesor fiscal virtual",
+          },
+          {
+            src: "/images/work-zazu-platform.jpg",
+            alt: "Panel de la plataforma ZAZÚ+, con vencimientos fiscales y el Asesor Virtual",
+          },
+          {
+            src: "/images/work-zazu-community.jpg",
+            alt: "Comunidad ZAZÚ+, directorio de profesionales colaboradores",
+          },
+        ],
       },
       {
         idx: "11",
