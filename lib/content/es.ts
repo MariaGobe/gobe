@@ -289,6 +289,57 @@ export const es: SiteContent = {
         image: "/images/work-movilex.png",
         imageAlt: "Rótulo de Movilex en fachada industrial",
         tags: ["Branding", "Graphic Design"],
+        body: [
+          {
+            type: "text",
+            text: "Movilex es una empresa española de gestión de residuos que necesitaba abrirse al mercado europeo. El encargo inicial era un rebranding, pero antes de tocar el logo hicimos un benchmark de marcas del sector a nivel español y europeo.",
+          },
+          {
+            type: "text",
+            text: "Ese análisis reveló un patrón: todo el sector recurre al mismo código visual — verde, hojas, naturaleza — como atajo para parecer sostenible. Es un lenguaje gastado por sobreuso, y no ayudaba a Movilex a competir en un mercado más amplio y exigente. Así que propusimos romper con él: sustituir el verde por azul, alejando la marca del greenwashing habitual del sector y acercándola a un posicionamiento más amplio y contemporáneo, coherente con su ambición de crecer fuera de España.",
+          },
+          {
+            type: "image",
+            src: "/images/work-movilex-logo-colorways.jpg",
+            alt: "Logotipo de Movilex en sus versiones azul, verde y oscura",
+          },
+          {
+            type: "text",
+            text: "La propuesta no se quedó en un cambio de color — implicaba replantear cómo el sector entero se presenta a sí mismo, y fue precisamente ese enfoque el que convenció al CEO.",
+          },
+          {
+            type: "image",
+            src: "/images/work-movilex-icon-colorways.jpg",
+            alt: "Icono de Movilex en sus versiones azul, verde y oscura",
+          },
+          {
+            type: "text",
+            text: "A partir de ahí desarrollamos un sistema de marca completo: nuevo logotipo minimalista, paleta de color, iconografía y dirección de fotografía, documentado en un brandbook de 113 páginas junto con dos dossieres comerciales.",
+          },
+          {
+            type: "image",
+            src: "/images/work-movilex-palette.jpg",
+            alt: "Paleta de color de Movilex, con las gamas verde, azul y gris",
+          },
+          {
+            type: "text",
+            text: "El sistema se aplicó a todos los soportes reales de la operación — lonas de camiones, uniformes, fábricas, oficinas y materiales digitales — implementado junto al equipo interno de la empresa.",
+          },
+          {
+            type: "image",
+            src: "/images/work-movilex-office.jpg",
+            alt: "Aplicación de la marca Movilex en la recepción de una oficina",
+          },
+          {
+            type: "image",
+            src: "/images/work-movilex-social.jpg",
+            alt: "Aplicación de la marca Movilex en publicaciones de redes sociales",
+          },
+          {
+            type: "text",
+            text: "El trabajo de discurso y narrativa de marca lo desarrolló un especialista en branding verbal; todo el desarrollo visual, de principio a fin, fue responsabilidad propia.",
+          },
+        ],
       },
       {
         idx: "12",
