@@ -76,12 +76,32 @@ export default async function WorkCasePage(props: PageProps<"/[locale]/work/[slu
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-soft">
-            {item.description.split("\n\n").map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-          <div className="mt-6 max-w-[65ch] font-mono text-sm leading-relaxed text-navy">
+          {item.body && item.body.length > 0 ? (
+            <div className="mt-10 space-y-8">
+              {item.body.map((block, i) =>
+                block.type === "image" ? (
+                  <div
+                    key={i}
+                    className="overflow-hidden rounded-sm border border-line bg-paper-raised"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={block.src} alt={block.alt} className="w-full object-cover" />
+                  </div>
+                ) : (
+                  <p key={i} className="max-w-[65ch] text-lg leading-relaxed text-ink-soft">
+                    {block.text}
+                  </p>
+                )
+              )}
+            </div>
+          ) : (
+            <div className="mt-10 max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-soft">
+              {item.description.split("\n\n").map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+          <div className="mt-10 max-w-[65ch] font-mono text-sm leading-relaxed text-navy">
             → {item.treatment}
           </div>
 
@@ -101,7 +121,7 @@ export default async function WorkCasePage(props: PageProps<"/[locale]/work/[slu
             </div>
           )}
 
-          {item.gallery && item.gallery.length > 0 && (
+          {!item.body && item.gallery && item.gallery.length > 0 && (
             <div className="mt-10 space-y-6">
               {item.gallery.map((img) => (
                 <div

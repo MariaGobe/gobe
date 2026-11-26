@@ -3,6 +3,10 @@ export type WorkLink = {
   href: string;
 };
 
+export type WorkBodyBlock =
+  | { type: "text"; text: string }
+  | { type: "image"; src: string; alt: string };
+
 export type WorkItem = {
   idx: string;
   slug: string;
@@ -18,6 +22,14 @@ export type WorkItem = {
   press?: WorkLink[];
   /** Extra images (e.g. brand guidelines sheets) — shown on the case-study page only, not on the card. */
   gallery?: { src: string; alt: string }[];
+  /**
+   * Case-study body as an ordered sequence of text and image blocks, so copy
+   * and screenshots can interleave instead of stacking all text above all
+   * images. When present, this replaces the plain `description` + `gallery`
+   * rendering on the case-study page (`description` is still used for the
+   * page's meta description).
+   */
+  body?: WorkBodyBlock[];
 };
 
 export type TeamMember = {
