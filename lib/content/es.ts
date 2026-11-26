@@ -177,11 +177,59 @@ export const es: SiteContent = {
         title: "Sploro Book",
         slug: "sploro-book",
         description:
-          "Diseño editorial para Sploro: ilustración, infografías y artes finales listos para impresión.",
+          "Diseño editorial para Sploro: ilustración, infografías y artes finales listos para impresión. 44 páginas que cuentan su propia historia, de la idea al mercado.",
         treatment: "De la idea al mercado, contado en papel.",
         image: "/images/work-sploro-book.png",
         imageAlt: "Portada del libro editorial de Sploro",
         tags: ["Graphic Design"],
+        body: [
+          {
+            type: "text",
+            text: "«From Idea to Market: The Digital Journey of European Innovation» es un libro editorial de 44 páginas que diseñamos para Sploro — ilustración, infografías y artes finales listos para impresión, organizados en capítulos que cuentan su propia historia: de digitalizar el proceso al ecosistema que han construido y al futuro que están creando.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-mockup.jpg",
+            alt: "Maqueta del libro de Sploro, cerrado y abierto por dentro",
+          },
+          {
+            type: "text",
+            text: "Creamos un personaje ilustrado recurrente — un explorador cuyos prismáticos son, en realidad, botones de play — para guiar al lector por todo el libro, desde la portada hasta cada apertura de capítulo. Lo desarrollamos primero a mano, a través de bocetos, antes de convertirlo en ilustración final.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-sketch-layouts.jpg",
+            alt: "Bocetos de las primeras composiciones e ilustraciones del libro",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-sketch-character.jpg",
+            alt: "Boceto a mano del personaje explorador del libro",
+          },
+          {
+            type: "text",
+            text: "Cada capítulo abre con una ilustración a toda página propia, construyendo un pequeño universo alrededor del propio ecosistema de Sploro — planetas, un cohete con el nombre de Kronis, exploradores encontrando su camino.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-illustration.jpg",
+            alt: "Ilustración a toda página de un capítulo del libro, con un cohete y un planeta",
+          },
+          {
+            type: "text",
+            text: "Llevamos todo esto hasta el arte final listo para imprenta: un índice claro y páginas de contenido que combinan el propio conocimiento de Sploro — como el papel de su equipo de consultoría junto a sus herramientas automatizadas — con estas mismas ilustraciones.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-toc.jpg",
+            alt: "Índice del libro de Sploro",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-spread.jpg",
+            alt: "Página de contenido del libro, con texto e ilustración de un explorador",
+          },
+        ],
       },
       {
         idx: "06",

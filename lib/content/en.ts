@@ -181,11 +181,59 @@ export const en: SiteContent = {
         title: "Sploro Book",
         slug: "sploro-book",
         description:
-          "Editorial design for Sploro: illustration, infographics and print-ready final art.",
+          "Editorial design for Sploro: illustration, infographics and print-ready final art. 44 pages telling its own story, from idea to market.",
         treatment: "From idea to market, told on paper.",
         image: "/images/work-sploro-book.png",
         imageAlt: "Cover of Sploro's editorial book",
         tags: ["Graphic Design"],
+        body: [
+          {
+            type: "text",
+            text: "\"From Idea to Market: The Digital Journey of European Innovation\" is a 44-page editorial book we designed for Sploro — illustration, infographics and print-ready final art, organised into chapters that tell its own story: from digitising the journey to the ecosystem they've built and the future they're creating.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-mockup.jpg",
+            alt: "Mockup of Sploro's book, closed and open inside",
+          },
+          {
+            type: "text",
+            text: "We created a recurring illustrated character — an explorer whose binoculars double as play buttons — to guide the reader through the book, from the cover to every chapter opener. We developed it first by hand, through sketches, before turning it into finished illustration.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-sketch-layouts.jpg",
+            alt: "Sketches of the book's early compositions and illustrations",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-sketch-character.jpg",
+            alt: "Hand-drawn sketch of the book's explorer character",
+          },
+          {
+            type: "text",
+            text: "Every chapter opens with its own full-page illustration, building a small universe around Sploro's own ecosystem — planets, a rocket named after Kronis, explorers finding their way.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-illustration.jpg",
+            alt: "Full-page illustration from a chapter of the book, with a rocket and a planet",
+          },
+          {
+            type: "text",
+            text: "We carried all of this through to print-ready final art: a clear table of contents, and content spreads that pair Sploro's own expertise — like how its consulting team complements its automated tools — with these same illustrations.",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-toc.jpg",
+            alt: "Table of contents from Sploro's book",
+          },
+          {
+            type: "image",
+            src: "/images/work-sploro-book-spread.jpg",
+            alt: "A content page from the book, with text and an illustration of an explorer",
+          },
+        ],
       },
       {
         idx: "06",
