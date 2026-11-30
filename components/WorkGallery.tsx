@@ -19,7 +19,7 @@ const TAG_ORDER = [
   "Better processes",
 ];
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 9;
 
 export function WorkGallery({
   id,
