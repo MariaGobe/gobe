@@ -327,8 +327,17 @@ function frame(now) {
     L.u.uHit.value.x = ease(L.u.uHit.value.x, h[0], 2.5, dt); L.u.uHit.value.y = ease(L.u.uHit.value.y, h[1], 2.5, dt);
   }
 
-  renderer.setRenderTarget(backRT); renderer.clear(); renderer.render(backScene, cam);
-  renderer.setRenderTarget(null); renderer.clear(); renderer.render(scene, cam);
+  // El "cristal" del globo refracta lo que tiene detrás (uBack); sin un cielo
+  // propio esa pasada quedaba vacía y se veían manchas oscuras en el tubo.
+  // Se tiñe solo este render-to-texture interno (nunca el lienzo final).
+  renderer.setRenderTarget(backRT);
+  renderer.setClearColor(0xbfe0f5, 1);
+  renderer.clear();
+  renderer.render(backScene, cam);
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(t => { last = t; frame(t); });

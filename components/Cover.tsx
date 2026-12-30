@@ -36,13 +36,6 @@ export function Cover({ content }: { content: SiteContent }) {
       onPointerMove={handlePointerMove}
       className="cover-sky relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-line"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="cover-cloud cover-cloud-1" />
-        <span className="cover-cloud cover-cloud-2" />
-        <span className="cover-cloud cover-cloud-3" />
-        <span className="cover-cloud cover-cloud-4" />
-      </div>
-
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0 mix-blend-overlay"
