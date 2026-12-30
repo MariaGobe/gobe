@@ -43,12 +43,17 @@ export function Cover({ content }: { content: SiteContent }) {
       />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 text-center">
-        <motion.img
-          src="/images/cover-logo-animated.gif"
-          alt="Marca animada de Gobe"
-          className="w-64 max-w-[65vw] mix-blend-multiply sm:w-[26rem]"
+        <motion.div
+          className="aspect-[4/3] w-full max-w-[34rem]"
           style={{ x: logoX, y: logoY }}
-        />
+        >
+          <iframe
+            src="/logo-globo.html"
+            title="Logo de Gobe en 3D interactivo: un globo metalizado rosa que se hincha al pasar el cursor por encima"
+            className="h-full w-full border-0"
+            loading="eager"
+          />
+        </motion.div>
         <p className="mt-6 font-mono text-sm tracking-[0.02em] text-ink-soft sm:text-base">
           {content.cover.line}
         </p>

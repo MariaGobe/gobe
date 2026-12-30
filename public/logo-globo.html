@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gobe, logo globo</title>
+<meta name="claude:search" content="Logo de Gobe en 3D interactivo: un globo metalizado rosa, iridiscente y algo translúcido que flota sobre un cielo. Al pasar el cursor por encima se hincha; al quitarlo vuelve a su forma original. Interactive 3D foil balloon logo, WebGL, three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#bcdcf3;color:#083359;color-scheme:light;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage:focus-visible{outline:3px solid #083359;outline-offset:-8px}
+#msg{position:fixed;inset:auto 16px 28px;margin:0;text-align:center;font:500 16px/1.4 system-ui,sans-serif;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="stage" tabindex="0" role="img" aria-label="Logo de Gobe como globo metalizado rosa. Se hincha al pasar el cursor, al tocarlo o al enfocarlo."></canvas>
+<p id="msg" hidden>Este navegador no puede mostrar el logo en 3D (necesita WebGL 2).</p>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ───────── Ajustes ───────── */
+const CFG = {
+  rTrazo: 3.3,          // radio del trazo en reposo (= grosor del SVG: 6,6)
+  rGlobo: 12.6,         // radio del trazo hinchado
+  separa: 4.2,          // cuánto se apartan las dos letras al hincharse
+  sube: 5,              // cuánto se eleva el logo hinchado
+  hinchar:   {f: .62, z: .62},   // muelle al entrar: frecuencia (Hz) y amortiguación
+  deshinchar:{f: .40, z: .95},   // muelle al salir: más lento, sin rebote
+  flota: 1,             // amplitud de la flotación
+  rosa: [1.0, .36, .60],
+  irisado: .85,         // 0–1
+  opacidad: .50         // de frente; en los bordes siempre es más opaco
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ───────── Geometría del logo ─────────
+   Medidas del SVG, centrado en (119,107) y con la Y hacia arriba.
+   La segunda letra es la primera girada 180°. */
+const G = {R: 51.87, cx: -63.61, cy: -1.12, ty: -52.1, top: 48.27};
+
+const canvas = document.getElementById('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); }
+catch (e) { document.getElementById('msg').hidden = false; throw e; }
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // el shader ya entrega el color final
+renderer.autoClear = false;
+
+/* ───────── GLSL compartido ───────── */
+const NOISE = `
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+`;
+const SDF = `
+uniform float uFast,uSlow,uSeed,uTime,uR0,uR1;
+uniform vec2 uHit;
+const float R=${G.R.toFixed(2)};
+const vec2 C=vec2(${G.cx},${G.cy}), T=vec2(${G.cx},${G.ty});
+const float TOP=${G.top};
+float wave(float x){return sin(x)*.5+sin(x*2.13+1.7)*.3+sin(x*3.71+.6)*.2;}
+// El aire entra por donde está el cursor y llega después al resto
+float inflAt(vec2 p){return mix(uFast,uSlow,smoothstep(0.,130.,distance(p,uHit)));}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+// Radio local: costura del plástico y frunces perpendiculares a ella
+float rad(float r,float s,float z,float f){
+  float t=clamp(abs(z)/r,0.,1.);
+  float seam=exp(-t*t*26.), near=(1.-t)*(1.-t);
+  float taut=clamp(f,0.,1.);
+  float bell=taut*(1.-taut)*4.;
+  float a=.012+.036*taut+.05*bell;
+  float w=wave(s*.52+uSeed)*wave(s*.19+uSeed*2.);
+  return r*(1.+seam*.045*taut+near*a*2.4*w);
+}
+float map(vec3 p){
+  float f=inflAt(p.xy), r=max(mix(uR0,uR1,f),1.5);
+  vec2 q=p.xy-C;
+  float dr=length(vec2(length(q)-R,p.z))-rad(r,atan(q.y,q.x)*R,p.z,f);
+  // asta + cola, una sola línea
+  float dj,s; vec2 t=p.xy-T;
+  if(t.y>0.){ dj=length(vec3(t.x-R,p.y-min(p.y,TOP),p.z)); s=p.y; }
+  else if(t.x>3.){ dj=length(vec2(length(t)-R,p.z)); s=T.y+atan(t.y,t.x)*R; }
+  else { dj=length(vec3(t.x-3.,t.y+R,p.z)); s=T.y-78.; }
+  dj-=rad(r,s+40.,p.z,f);
+  return smin(dr,dj,mix(1.2,4.5,clamp(f,0.,1.)));
+}
+vec3 grad(vec3 p,float e){vec2 k=vec2(1,-1);
+  return (k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e))/(4.*e);}
+// Vaivén muy leve de la membrana
+float swayZ(vec2 p){return (sin(p.y*.021+uTime*.62+uSeed)+.6*sin(p.x*.027-uTime*.47+uSeed*1.7))*(.9+1.3*uSlow);}
+`;
+
+/* ───────── Malla: surface nets sobre el SDF (en JS, una vez) ───────── */
+function sdfJS(x, y, z, r) {
+  const a = Math.hypot(Math.hypot(x - G.cx, y - G.cy) - G.R, z) - r;
+  const tx = x - G.cx, ty = y - G.ty;
+  let b;
+  if (ty > 0) b = Math.hypot(tx - G.R, y - Math.min(y, G.top), z);
+  else if (tx > 3) b = Math.hypot(Math.hypot(tx, ty) - G.R, z);
+  else b = Math.hypot(tx - 3, ty + G.R, z);
+  b -= r;
+  const h = Math.max(1.6 - Math.abs(a - b), 0) / 1.6;
+  return Math.min(a, b) - h * h * .4;
+}
+function buildMesh() {
+  const r = 3.3, c = 1.1, pad = r + 3;
+  const x0 = G.cx - G.R - pad, y0 = G.ty - G.R - pad, z0 = -pad;
+  const nx = Math.ceil((2 * G.R + 2 * pad) / c) + 1, ny = Math.ceil((G.top - G.ty + G.R + 2 * pad) / c) + 1, nz = Math.ceil(2 * pad / c) + 1;
+  const V = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
+    V[id(i, j, k)] = sdfJS(x0 + i * c, y0 + j * c, z0 + k * c, r);
+  const vert = new Int32Array(nx * ny * nz).fill(-1), pos = [], idx = [];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    let n = 0, sx = 0, sy = 0, sz = 0;
+    for (let ax = 0; ax < 3; ax++) for (let u = 0; u < 2; u++) for (let v = 0; v < 2; v++) {
+      const o = ax === 0 ? [0, u, v] : ax === 1 ? [u, 0, v] : [u, v, 0], e = o.slice(); e[ax] = 1;
+      const A = V[id(i + o[0], j + o[1], k + o[2])], B = V[id(i + e[0], j + e[1], k + e[2])];
+      if ((A < 0) === (B < 0)) continue;
+      const t = A / (A - B); n++;
+      sx += o[0] + (ax === 0 ? t : 0); sy += o[1] + (ax === 1 ? t : 0); sz += o[2] + (ax === 2 ? t : 0);
+    }
+    if (n) { vert[id(i, j, k)] = pos.length / 3; pos.push(x0 + (i + sx / n) * c, y0 + (j + sy / n) * c, z0 + (k + sz / n) * c); }
+  }
+  const quad = (a, b, d, e, flip) => flip ? idx.push(a, d, b, a, e, d) : idx.push(a, b, d, a, d, e);
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const s = V[id(i, j, k)] < 0;
+    if (s !== V[id(i + 1, j, k)] < 0) quad(vert[id(i, j - 1, k - 1)], vert[id(i, j, k - 1)], vert[id(i, j, k)], vert[id(i, j - 1, k)], !s);
+    if (s !== V[id(i, j + 1, k)] < 0) quad(vert[id(i - 1, j, k - 1)], vert[id(i - 1, j, k)], vert[id(i, j, k)], vert[id(i, j, k - 1)], !s);
+    if (s !== V[id(i, j, k + 1)] < 0) quad(vert[id(i - 1, j - 1, k)], vert[id(i, j - 1, k)], vert[id(i, j, k)], vert[id(i - 1, j, k)], !s);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  return g;
+}
+
+/* ───────── Cielo (se pinta en una textura pequeña) ───────── */
+const FS = `out vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+const quadGeo = new THREE.PlaneGeometry(2, 2);
+const shared = {uTime: {value: 0}, uAspect: {value: 1}};
+const skyRT = new THREE.WebGLRenderTarget(640, 400, {type: THREE.HalfFloatType, depthBuffer: false});
+const skyMat = new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, uniforms: shared, vertexShader: FS, depthTest: false, depthWrite: false,
+  fragmentShader: NOISE + `in vec2 vUv;out vec4 o;uniform float uTime,uAspect;
+void main(){
+  vec2 p=(vUv-.5)*vec2(uAspect,1.);
+  vec3 c=mix(vec3(.80,.905,.965),vec3(.40,.67,.89),smoothstep(-.55,.62,p.y+p.x*.12));
+  vec2 q=p*vec2(1.5,2.5)+vec2(uTime*.010,0.);
+  float w=fbm(q*1.1+4.);
+  float n=fbm(q*1.5+w*1.3+vec2(uTime*.006,2.));
+  float m=smoothstep(.46,.80,n+(-p.y)*.20);
+  vec3 cl=mix(vec3(.86,.90,.96),vec3(1.,.985,.98),smoothstep(.45,.85,n+p.y*.2));
+  o=vec4(mix(c,cl,m*.88),1.);
+}`});
+const copyMat = src => new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, uniforms: {t: {value: src}}, vertexShader: FS, depthTest: false, depthWrite: false,
+  fragmentShader: `in vec2 vUv;out vec4 o;uniform sampler2D t;void main(){o=vec4(texture(t,vUv).rgb+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.,1.);}`});
+const flat = m => { const s = new THREE.Scene(), q = new THREE.Mesh(quadGeo, m); q.frustumCulled = false; s.add(q); return s; };
+const skyScene = flat(skyMat), bgScene = flat(copyMat(skyRT.texture)), flatCam = new THREE.Camera();
+const backRT = new THREE.WebGLRenderTarget(8, 8, {type: THREE.HalfFloatType});   // cielo + pared trasera del globo
+
+/* ───────── Material: plástico metalizado ───────── */
+const VERT = SDF + `
+out vec3 vP;out vec3 vW;
+void main(){
+  vec3 p=position;
+  for(int i=0;i<9;i++){vec3 g=grad(p,.12);float d=map(p);p-=clamp(d/max(dot(g,g),.08),-4.,4.)*g;}
+  vP=p;
+  p.z+=swayZ(p.xy);
+  vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;
+  gl_Position=projectionMatrix*viewMatrix*w;
+}`;
+const FRAG = back => SDF + NOISE + `
+in vec3 vP;in vec3 vW;out vec4 o;
+uniform sampler2D uBack;uniform vec2 uRes;uniform vec3 uPink;uniform float uIris,uOpac;
+uniform mat3 uRot;
+float box(vec3 d,vec3 c,vec3 u,vec3 v,vec2 s,float e){
+  float k=dot(d,c);if(k<=0.)return 0.;vec3 h=d/k-c;
+  vec2 q=abs(vec2(dot(h,u),dot(h,v)))-s;
+  return 1.-smoothstep(-e,e,length(max(q,0.))+min(max(q.x,q.y),0.));}
+// Entorno de estudio: cielo claro arriba, suelo oscuro y ventanas de luz
+vec3 env(vec3 d){
+  float y=d.y;
+  vec3 c=mix(vec3(.52,.34,.46),vec3(.74,.72,.82),smoothstep(-.95,-.1,y));
+  c=mix(c,vec3(.24,.17,.34),exp(-pow((y+.12)*5.,2.))*.7);
+  c=mix(c,vec3(.93,.96,1.05),smoothstep(.0,.75,y));
+  c+=vec3(1.,.82,.9)*.35*exp(-pow((y+.62)*4.5,2.));
+  c+=2.9*box(d,normalize(vec3(-.55,.72,.62)),normalize(vec3(.75,0.,.66)),normalize(vec3(-.48,-.69,.55)),vec2(.42,.17),.05);
+  c+=2.0*box(d,normalize(vec3(.92,.12,.42)),vec3(-.415,0.,.91),vec3(0.,1.,0.),vec2(.07,.75),.05)*vec3(1.,.93,.97);
+  c+=1.1*box(d,normalize(vec3(-.95,-.25,.3)),vec3(.3,0.,.95),vec3(0.,1.,0.),vec2(.06,.5),.08)*vec3(.75,.88,1.2);
+  return c;}
+// Irisación en tonos claros: rosa, melocotón, lila y agua (sin marrones)
+vec3 film(float t){
+  t=fract(t)*4.;
+  vec3 a=vec3(1.,.42,.66),b=vec3(1.,.80,.42),c=vec3(.66,.52,1.),d=vec3(.36,.92,.96);
+  vec3 x=mix(a,b,smoothstep(0.,1.,t));x=mix(x,a,smoothstep(1.,2.,t));x=mix(x,c,smoothstep(1.7,2.6,t));
+  x=mix(x,d,smoothstep(2.5,3.2,t));return mix(x,a,smoothstep(3.3,4.,t));}
+void main(){
+  vec3 n=normalize(grad(vP,.22));
+  // arrugas finas del foil, orientadas como la superficie
+  float f=clamp(inflAt(vP.xy),0.,1.);
+  vec2 g=vP.xy*.11+uSeed;
+  float e=.35, a=vn(g*1.7+vn(g)*2.), ax=vn((g+vec2(e*.11,0.))*1.7+vn(g+vec2(e*.11,0.))*2.), ay=vn((g+vec2(0.,e*.11))*1.7+vn(g+vec2(0.,e*.11))*2.);
+  vec3 b=vec3(ax-a,ay-a,0.)/e; b-=n*dot(b,n);
+  n=normalize(n-b*mix(.35,.62,f));
+  float s1=(cos(vP.y*.021+uTime*.62+uSeed)*.021)*(.9+1.3*uSlow), s2=(.6*cos(vP.x*.027-uTime*.47+uSeed*1.7)*.027)*(.9+1.3*uSlow);
+  n.xy-=vec2(s2,s1)*n.z;
+  n=normalize(uRot*n);
+  vec3 v=normalize(cameraPosition-vW);
+  ${back ? 'n=-n;' : ''}
+  float c=clamp(dot(n,v),0.,1.);
+  vec3 r=reflect(-v,n);
+  float fr=pow(1.-c,5.), rim=pow(1.-c,2.2);
+  float th=.05+1.7*(1.-c)+1.25*vn(vP.xy*.026+uSeed+uTime*.03)+.10*vP.z/12.;
+  vec3 ir=film(th);
+  vec3 E=env(r);
+  float L=dot(E,vec3(.3,.55,.15));
+  vec3 F0=mix(uPink,mix(uPink,ir,.92),uIris*(.62+.38*rim));
+  vec3 metal=E*F0;
+  metal+=uPink*vec3(.36,.24,.24)*(.55+.45*n.y);                    // cuerpo del color, sin negros
+  metal=mix(metal,metal*.45+ir*.62,uIris*smoothstep(.12,.75,1.-c)*.75);
+  metal+=ir*uIris*(.10+.30*rim)*(.35+.65*min(L,1.2));              // velo irisado
+  metal+=(.05+.7*fr)*env(r)*.9;                                    // capa brillante
+  metal+=vec3(1.,.93,.96)*smoothstep(1.7,3.4,L)*.55;               // destellos casi blancos
+  ${back ? `
+  o=vec4(metal*.92,.42);` : `
+  // Lo que hay detrás, desviado y teñido por la membrana
+  vec2 uv=gl_FragCoord.xy/uRes;
+  vec3 bh=texture(uBack,uv-(viewMatrix*vec4(n,0.)).xy*(.012+.03*f)).rgb;
+  bh*=mix(vec3(1.),uPink*1.02+vec3(.10,.24,.16),.74);
+  float al=mix(uOpac,.97,smoothstep(.0,.85,1.-c));
+  al=max(al,smoothstep(1.2,2.6,L));
+  vec3 col=mix(bh,metal,al);
+  col=col*1.03;
+  col=mix(col,1.-exp(-(col-.72)/.28)*.28,step(.72,col));           // luces altas sin quemar
+  o=vec4(col,1.);`}
+}`;
+
+/* ───────── Dos letras, cada una un globo ───────── */
+const geo = buildMesh();
+const scene = new THREE.Scene(), backScene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(24, 1, 50, 3000);
+const letters = [0, 1].map(i => {
+  const u = {uFast: {value: 0}, uSlow: {value: 0}, uSeed: {value: i ? 4.3 : 1.1}, uTime: shared.uTime,
+    uR0: {value: CFG.rTrazo}, uR1: {value: CFG.rGlobo}, uHit: {value: new THREE.Vector2()},
+    uBack: {value: backRT.texture}, uRes: {value: new THREE.Vector2()}, uPink: {value: new THREE.Vector3(...CFG.rosa)},
+    uIris: {value: CFG.irisado}, uOpac: {value: CFG.opacidad}, uRot: {value: new THREE.Matrix3()}};
+  const mk = back => {
+    const uniforms = back ? Object.fromEntries(Object.entries(u).filter(([k]) => k !== 'uBack')) : u;   // no leer la textura en la que se pinta
+    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, uniforms,
+      vertexShader: VERT, fragmentShader: FRAG(back).replace(back ? 'uniform sampler2D uBack;' : '\0', ''), side: back ? THREE.BackSide : THREE.FrontSide, transparent: back}));
+    m.frustumCulled = false; m.matrixAutoUpdate = false; return m;
+  };
+  const front = mk(false), back = mk(true);
+  scene.add(front); backScene.add(back);
+  return {i, u, front, back, side: i ? 1 : -1, fast: {x: 0, v: 0}, slow: {x: 0, v: 0}, push: new THREE.Vector2(), M: new THREE.Matrix4()};
+});
+
+/* ───────── Puntero ───────── */
+const ptr = {x: 0, y: 0, over: false, touch: false}, tilt = {x: 0, y: 0}, ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hitP = new THREE.Vector3();
+let target = 0, focusOn = false, tapOn = false;
+const local = new THREE.Vector2(20, 0);
+// ¿Está el cursor sobre el logo? Cuenta también el interior de los anillos.
+function overLogo() {
+  ray.setFromCamera(new THREE.Vector2(ptr.x, ptr.y), cam);
+  if (!ray.ray.intersectPlane(plane, hitP)) return false;
+  const pad = 4 + 11 * target, inv = new THREE.Matrix4();
+  let hit = false;
+  for (const L of letters) {
+    const p = hitP.clone().applyMatrix4(inv.copy(L.M).invert());
+    if (Math.hypot(p.x - G.cx, p.y - G.cy) < G.R + pad || sdfJS(p.x, p.y, 0, 3.3) < pad) hit = true;
+  }
+  if (hit) local.set(hitP.x, hitP.y);
+  return hit;
+}
+const setPtr = e => { const b = canvas.getBoundingClientRect(); ptr.x = (e.clientX - b.left) / b.width * 2 - 1; ptr.y = 1 - (e.clientY - b.top) / b.height * 2; };
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; setPtr(e); ptr.over = true; ptr.touch = false; });
+document.documentElement.addEventListener('pointerleave', () => { ptr.over = false; });
+addEventListener('blur', () => { ptr.over = false; });
+canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; setPtr(e); ptr.over = false; tapOn = overLogo() ? !tapOn : false; });
+canvas.addEventListener('focus', () => { focusOn = canvas.matches(':focus-visible'); });
+canvas.addEventListener('blur', () => { focusOn = false; });
+
+/* ───────── Tamaño ───────── */
+let dpr = Math.min(devicePixelRatio || 1, 2);
+function resize() {
+  const w = Math.max(innerWidth, 1), h = Math.max(innerHeight, 1);
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  const s = renderer.getDrawingBufferSize(new THREE.Vector2());
+  backRT.setSize(Math.ceil(s.x * .6), Math.ceil(s.y * .6));
+  cam.aspect = w / h; shared.uAspect.value = w / h;
+  const t = Math.tan(cam.fov * Math.PI / 360);
+  cam.position.z = Math.max(330 / 2 / t, 330 / 2 / t / cam.aspect);    // el logo hinchado siempre cabe
+  cam.updateProjectionMatrix();
+  letters.forEach(L => L.u.uRes.value.copy(s));
+}
+addEventListener('resize', resize); resize();
+
+/* ───────── Movimiento ───────── */
+const spring = (s, to, {f, z}, dt) => { const w = 6.2832 * f; s.v += (w * w * (to - s.x) - 2 * z * w * s.v) * dt; s.x += s.v * dt; };
+const ease = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+const q = new THREE.Quaternion(), eu = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), pos = new THREE.Vector3(), half = new THREE.Matrix4().makeRotationZ(Math.PI);
+let last = 0, time = 0, slowFrames = 0;
+function frame(now) {
+  const raw = (now - last) / 1000; last = now;
+  const dt = Math.min(Math.max(raw, 0), .05);
+  time += dt; shared.uTime.value = calm ? 0 : time;
+  if (raw < .2 && raw > .024) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
+  if (slowFrames > 50 && dpr > 1) { dpr = Math.max(1, dpr - .35); slowFrames = 0; resize(); }   // baja resolución si el equipo va justo
+
+  const hov = ptr.over && overLogo();
+  target = hov || focusOn || tapOn ? 1 : 0;
+  canvas.style.cursor = hov ? 'pointer' : 'default';
+  const amp = calm ? 0 : CFG.flota, S = target ? CFG.hinchar : CFG.deshinchar;
+  tilt.x = ease(tilt.x, ptr.over && !calm ? -ptr.y * .13 : 0, 1.5, dt);
+  tilt.y = ease(tilt.y, ptr.over && !calm ? ptr.x * .20 : 0, 1.5, dt);
+
+  for (const L of letters) {
+    const lag = 1 - .10 * L.i;
+    for (let k = 0; k < 5; k++) {
+      if (calm) { L.fast.x = ease(L.fast.x, target, 6, dt / 5); L.slow.x = L.fast.x; continue; }
+      spring(L.fast, target, {f: S.f * lag, z: S.z}, dt / 5);
+      spring(L.slow, L.fast.x, {f: S.f * 1.5, z: .85}, dt / 5);
+    }
+    const f = L.slow.x, t = time, o = L.i * 2.1, sd = L.side;
+    // flotar: ondas lentas que no se repiten a la vez; hinchado pesa menos y se mece más
+    const a = amp * (1 + .7 * f);
+    pos.set(
+      sd * CFG.separa * f + a * 1.5 * Math.sin(t * .37 + o),
+      CFG.sube * f * amp + a * (2.7 * Math.sin(t * .58 + o * .55) + 1.1 * Math.sin(t * .93 + o)),
+      a * 4 * Math.sin(t * .43 + o * 1.4));
+    // el aire que mueve el cursor las aparta un poco
+    const px = pos.x + sd * 63 - hitP.x, py = pos.y - hitP.y, d = Math.hypot(px, py) + 30, k = hov && !calm ? 130 / d : 0;
+    L.push.x = ease(L.push.x, px / d * k, 1.3, dt); L.push.y = ease(L.push.y, py / d * k, 1.3, dt);
+    pos.x += L.push.x; pos.y += L.push.y;
+    eu.set(tilt.x + a * .040 * Math.sin(t * .51 + o), tilt.y + a * (.070 * Math.sin(t * .39 + o * .8)) , a * .017 * Math.sin(t * .46 + o * 1.2) - sd * .012 * f);
+    L.M.compose(pos, q.setFromEuler(eu), one);
+    // giro sobre el centro de su propia letra
+    const cx = sd * 63.6; L.M.multiply(new THREE.Matrix4().makeTranslation(-cx, 0, 0)).premultiply(new THREE.Matrix4().makeTranslation(cx, 0, 0));
+    if (L.i) L.M.multiply(half);
+    for (const m of [L.front, L.back]) { m.matrix.copy(L.M); m.matrixWorldNeedsUpdate = true; }
+    L.u.uRot.value.setFromMatrix4(L.M);
+    L.u.uFast.value = L.fast.x; L.u.uSlow.value = f;
+    const h = L.i ? [-local.x, -local.y] : [local.x, local.y];
+    L.u.uHit.value.x = ease(L.u.uHit.value.x, h[0], 2.5, dt); L.u.uHit.value.y = ease(L.u.uHit.value.y, h[1], 2.5, dt);
+  }
+
+  renderer.setRenderTarget(skyRT); renderer.render(skyScene, flatCam);
+  renderer.setRenderTarget(backRT); renderer.clear(); renderer.render(bgScene, flatCam); renderer.render(backScene, cam);
+  renderer.setRenderTarget(null); renderer.clear(); renderer.render(bgScene, flatCam); renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(t => { last = t; frame(t); });
+</script>
+</body>
+</html>
