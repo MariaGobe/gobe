@@ -13,8 +13,8 @@
   --navy-deep: #052238;
   --garnet: #a64669;
   --garnet-soft: #f3dfe4;
-  --sky-top: #bfe0f5;
-  --sky-mid: #eaf4fa;
+  --sky-top: #2f8fe0;
+  --sky-mid: #8cc7f0;
   --radius: 2px;
 }
 
@@ -32,8 +32,8 @@
     --navy-deep: #bfdcef;
     --garnet: #d98ba3;
     --garnet-soft: #3a2530;
-    --sky-top: #12314a;
-    --sky-mid: #0c1e2c;
+    --sky-top: #0f3f6e;
+    --sky-mid: #0a2742;
   }
 }
 
@@ -105,6 +105,73 @@ body {
   }
   to {
     background-position: 0% 100%;
+  }
+}
+
+.cover-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  filter: blur(18px);
+  will-change: transform;
+}
+
+.cover-cloud-1 {
+  top: 14%;
+  left: 6%;
+  width: 11rem;
+  height: 4rem;
+  animation: cloud-drift-a 46s ease-in-out infinite alternate;
+}
+
+.cover-cloud-2 {
+  top: 24%;
+  right: 8%;
+  width: 14rem;
+  height: 5rem;
+  animation: cloud-drift-b 58s ease-in-out infinite alternate;
+  animation-delay: -12s;
+}
+
+.cover-cloud-3 {
+  bottom: 20%;
+  left: 14%;
+  width: 8rem;
+  height: 3rem;
+  animation: cloud-drift-a 38s ease-in-out infinite alternate;
+  animation-delay: -6s;
+}
+
+.cover-cloud-4 {
+  top: 9%;
+  right: 24%;
+  width: 6rem;
+  height: 2.5rem;
+  animation: cloud-drift-b 33s ease-in-out infinite alternate;
+  animation-delay: -20s;
+}
+
+@keyframes cloud-drift-a {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(22px);
+  }
+}
+
+@keyframes cloud-drift-b {
+  from {
+    transform: translateX(16px);
+  }
+  to {
+    transform: translateX(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-cloud {
+    animation: none;
   }
 }
 

@@ -23,11 +23,7 @@ export const en: SiteContent = {
   home: {
     eyebrow: "Who we are",
     heading: "Organized Chaos.",
-    // NOTE: per María & Antígona's copy handoff doc, this paragraph is kept
-    // identical (in Spanish) on both the ES and EN pages — only the heading
-    // above is locale-fixed in English. Flagged back to María to confirm
-    // this is intentional for the English page specifically.
-    lede: "Somos un estudio boutique de diseño que conecta cultura, estrategia y sistemas digitales para construir identidades a medida y lenguajes visuales con estructura, pensamiento crítico y espacio para la imperfección humana. Trabajamos desde el Antimarketing, con el tiempo y el criterio que cada proyecto necesita.",
+    lede: "We're a boutique design studio connecting culture, strategy and digital systems to build tailor-made identities and visual languages with structure, critical thinking and room for human imperfection. We work from Antimarketing, with the time and judgment each project needs.",
     capabilities: [
       "Branding",
       "Digital",
